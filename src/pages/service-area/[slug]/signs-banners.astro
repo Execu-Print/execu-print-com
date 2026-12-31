@@ -1,0 +1,20 @@
+---
+import AreaServicePage from '../../../layouts/AreaServicePage.astro';
+import SignsBannersBody from '../../../page-content/bodies/signs-banners.body.mdx';
+import { getServiceAreaStaticPaths } from '../../../lib/service-area';
+
+export const getStaticPaths = getServiceAreaStaticPaths;
+
+const { area } = Astro.props;
+
+const baseFrontmatter = {
+	title: 'Signage',
+	author: 'Aris Husanu',
+	description: 'Signs & Banners from Execu Print, indoor, outdoor.',
+	tags: 'Decals, store fonts, back-lit back lit, trade show a-frame',
+};
+---
+
+<AreaServicePage area={area} baseFrontmatter={baseFrontmatter}>
+	<SignsBannersBody />
+</AreaServicePage>

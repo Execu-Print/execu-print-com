@@ -1,0 +1,63 @@
+---
+import Layout from './Layout.astro';
+import { ContactForm } from '../components/contact-form';
+import { placeReferral, type ServiceAreaRecord } from '../lib/service-area';
+
+interface BaseFrontmatter {
+	title: string;
+	description?: string;
+	tags?: string;
+	author?: string;
+	email?: string;
+}
+
+interface Props {
+	area: ServiceAreaRecord;
+	baseFrontmatter: BaseFrontmatter;
+}
+
+const { area, baseFrontmatter } = Astro.props;
+const placeLabel = placeReferral(area);
+
+const { email = 'customerservice@execu-print.com', ...rest } = baseFrontmatter;
+
+const frontmatter = {
+	...rest,
+	description: baseFrontmatter.description
+		? `${baseFrontmatter.description} Based in Hartland, WI; welcoming customers in and near ${placeLabel}.`
+		: `ExecuPrint in Hartland, WI — serving customers in and near ${placeLabel}.`,
+};
+---
+
+<Layout
+	frontmatter={frontmatter}
+	footerVariant="area"
+	areaSlug={area.slug}
+	areaName={area.name}
+	areaMapEmbedUrl={area.map?.trim() || undefined}
+>
+	<div class="markdown-content">
+		<h1>{baseFrontmatter.title}</h1>
+		<hr />
+		<slot />
+		<div class="contact-info">
+			<h3>Contact us for a quote today!</h3>
+			<h3>Phone: <a href="tel:262-367-0390">262-367-0390</a></h3>
+			<h3>
+				Email: <a href={`mailto:${email}`}>{email}</a>
+			</h3>
+		</div>
+		<ContactForm client:load />
+		<div id="turnstile-target" class="___turnstile-target" data-sitekey="0x4AAAAAABXgOp55dr-OXNph"></div>
+	</div>
+</Layout>
+<style lang="scss">
+	.markdown-content {
+		max-width: 800px;
+		margin: auto;
+	}
+	.contact-info {
+		margin: auto;
+		text-align: center;
+	}
+</style>

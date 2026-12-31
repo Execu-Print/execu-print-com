@@ -1,0 +1,38 @@
+---
+import FooterShell from './FooterShell.astro';
+import {
+	AREA_SUBSITE_NAV_ITEMS,
+	areaSubsiteHref,
+	type AreaSubsiteNavItem,
+} from '../lib/service-area-subsite-nav';
+
+interface Props {
+	slug: string;
+	areaName?: string;
+	mapEmbedUrl?: string;
+}
+
+const { slug, areaName, mapEmbedUrl } = Astro.props;
+
+function hrefFor(item: AreaSubsiteNavItem): string {
+	if (item.kind === 'site') return item.href;
+	return areaSubsiteHref(slug, item.segment);
+}
+
+const navLabel = areaName ? `${areaName} area pages` : 'This area';
+---
+
+<FooterShell mapEmbedUrl={mapEmbedUrl}>
+	<nav slot="promo" class="footer-area-nav" aria-label={navLabel}>
+		<p class="footer-area-nav-title">{navLabel}</p>
+		<ul class="footer-area-nav-list">
+			{
+				AREA_SUBSITE_NAV_ITEMS.map((item) => (
+					<li>
+						<a href={hrefFor(item)}>{item.label}</a>
+					</li>
+				))
+			}
+		</ul>
+	</nav>
+</FooterShell>

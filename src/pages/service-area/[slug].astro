@@ -1,0 +1,33 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AreaHomeContent from '../../components/service-area/AreaHomeContent.astro';
+import {
+	getServiceAreaStaticPaths,
+	placeReferral,
+	type ServiceAreaRecord,
+} from '../../lib/service-area';
+
+export const getStaticPaths = getServiceAreaStaticPaths;
+
+interface Props {
+	area: ServiceAreaRecord;
+}
+
+const { area } = Astro.props;
+const placeLabel = placeReferral(area);
+
+const title = `Printing & signs for customers near ${area.name}, WI`;
+const description = `Full-service printing, signs, vehicle graphics, and apparel from ExecuPrint in Hartland, WI — serving customers in and near ${placeLabel}.`;
+
+const frontmatter = { title, description };
+---
+
+<Layout
+	frontmatter={frontmatter}
+	footerVariant="area"
+	areaSlug={area.slug}
+	areaName={area.name}
+	areaMapEmbedUrl={area.map?.trim() || undefined}
+>
+	<AreaHomeContent areaName={area.name} placeLabel={placeLabel} />
+</Layout>

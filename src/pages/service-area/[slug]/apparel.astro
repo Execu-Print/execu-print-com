@@ -1,0 +1,21 @@
+---
+import AreaServicePage from '../../../layouts/AreaServicePage.astro';
+import ApparelBody from '../../../page-content/bodies/apparel.body.mdx';
+import { getServiceAreaStaticPaths } from '../../../lib/service-area';
+
+export const getStaticPaths = getServiceAreaStaticPaths;
+
+const { area } = Astro.props;
+
+const baseFrontmatter = {
+	title: 'Apparel',
+	author: 'Aris Husanu',
+	description:
+		'Screen printing, embroidery or Dye Sublimation, Execu Print can help with all of your custom printing needs!',
+	tags: 'Apparel t-shirt sweatshirt hoodie screen printing embroidery hats vinyl press clothes custom towels bags promotional items accessories',
+};
+---
+
+<AreaServicePage area={area} baseFrontmatter={baseFrontmatter}>
+	<ApparelBody />
+</AreaServicePage>

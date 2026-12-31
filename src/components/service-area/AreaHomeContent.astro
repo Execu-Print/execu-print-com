@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import landingImg from '../../img/landing.jpg';
+import shirtImg from '../../img/home/shirt.png';
+import paperImg from '../../img/home/paper.png';
+import signImg from '../../img/home/sign.png';
+import vanImg from '../../img/home/van.png';
+import '../../styles/pages/home.scss';
+import '../../styles/pages/service-area-home.scss';
+
+interface Props {
+	areaName: string;
+	placeLabel: string;
+}
+
+const { areaName, placeLabel } = Astro.props;
+---
+
+<div class="info-banner">
+	Blueprints or architectural drawings? We got you covered! <a href="/contact-us">Call now</a>
+</div>
+<div class="row promo-row">
+	<Image src={landingImg} alt="ExecuPrint landing" />
+</div>
+
+<div class="row area-intro">
+	<div class="area-intro-inner">
+		<h1>FULL SERVICE PRINTING &amp; SIGNS — SERVING {areaName.toUpperCase()} &amp; NEARBY</h1>
+		<p class="area-intro-copy">
+			ExecuPrint is based in <strong>Hartland, Wisconsin</strong>. We welcome customers from {placeLabel} and the
+			surrounding Lake Country area for printing, signs, vehicle graphics, and apparel — with the same quality and
+			service you expect from our shop.
+		</p>
+	</div>
+</div>
+
+<div class="row services-row">
+	<a class="service service-apparel" href="/apparel">
+		<Image src={shirtImg} width={240} alt="Services - Apparel" />
+		<label>Apparel</label>
+		<p>
+			Screen Printing, Embroidery, or Heat Press, however you need the job done, we can do it. T-shirts, hats,
+			towels, or even can coozies!
+		</p>
+	</a>
+
+	<a class="service service-printing" href="/printing">
+		<Image src={paperImg} width={240} alt="Service - Printing" />
+		<label>Printing</label>
+		<p>
+			Business cards, invitations, brochures, tickets, or even just copies. We have you covered on all your paper
+			media!
+		</p>
+	</a>
+
+	<a class="service service-signs" href="/signs-banners">
+		<Image src={signImg} width={240} alt="Service - Signs & Banners" />
+		<label>Signs &amp; Banners</label>
+		<p>
+			We have a large variety of options for your advertising needs. We can print on nearly any material up to 2
+			inches thick.
+		</p>
+	</a>
+
+	<a class="service service-vehicle" href="/vehicle">
+		<Image src={vanImg} width={240} alt="Service - Vehicle Graphics" />
+		<label>Vehicle Graphics</label>
+		<p>We do everything from spot color cut vinyl to even full color printed vehicle wraps!</p>
+	</a>
+</div>

@@ -10,6 +10,10 @@
 
     color: white;
     padding: 10px;
+
+	a {
+		color: white;
+	}
 }
 
 .footer-row {
@@ -26,6 +30,38 @@
     font-size: 56px;
 }
 
+.footer-area-nav {
+    max-width: 280px;
+    min-width: min(280px, 100%);
+    align-self: flex-start;
+}
+
+.footer-area-nav-title {
+    margin: 0 0 0.5rem;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.footer-area-nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+}
+
+.footer-area-nav-list li {
+    display: block;
+    margin: 0;
+}
+
+.footer-area-nav-list a {
+    display: block;
+    text-decoration: underline;
+}
+
 @media (max-width: $screen-md) {
     .footer-util {
         flex-direction: column;
@@ -33,6 +69,17 @@
         justify-content: flex-start;
         gap: 1.5rem;
         text-align: center;
+    }
+
+    .footer-area-nav {
+        align-self: center;
+        min-width: 0;
+        max-width: min(280px, 100%);
+        text-align: center;
+    }
+
+    .footer-area-nav-list {
+        align-items: center;
     }
 
     .map-embed {

@@ -1,0 +1,21 @@
+---
+import AreaServicePage from '../../../layouts/AreaServicePage.astro';
+import VehicleBody from '../../../page-content/bodies/vehicle.body.mdx';
+import { getServiceAreaStaticPaths } from '../../../lib/service-area';
+
+export const getStaticPaths = getServiceAreaStaticPaths;
+
+const { area } = Astro.props;
+
+const baseFrontmatter = {
+	title: 'Vehicle Graphics',
+	author: 'Aris Husanu',
+	description:
+		'A pin stripe on your daily driver or custom branding on your corprate fleet. Execuprint can add any color, logo, or image to your vehicles.',
+	tags: 'vehicle wraps, vehicle graphics, vehicle lettering, color change wraps, vinyl wraps, vinyl stripes, stripe kits, trailer graphics, trailer wraps, custom paint',
+};
+---
+
+<AreaServicePage area={area} baseFrontmatter={baseFrontmatter}>
+	<VehicleBody />
+</AreaServicePage>

@@ -1,17 +1,29 @@
 ---
 import Banner from '../components/Banner.astro';
 import Footer from '../components/Footer.astro';
+import FooterArea from '../components/FooterArea.astro';
 
 interface Props {
 	frontmatter: {
 		description?: string;
 		tags?: string;
 		title: string;
-	}
-
+	};
+	/** Use area subsite footer (nav links) instead of main award column. */
+	footerVariant?: 'main' | 'area';
+	/** Required when `footerVariant` is `area`. */
+	areaSlug?: string;
+	/** Optional label for the area nav heading. */
+	areaName?: string;
+	/** Optional iframe URL for the footer map on area subsites (from service-area `map`). */
+	areaMapEmbedUrl?: string;
 }
 
 const { title, description, tags } = Astro.props.frontmatter;
+const footerVariant = Astro.props.footerVariant ?? 'main';
+const areaSlug = Astro.props.areaSlug;
+const areaName = Astro.props.areaName;
+const areaMapEmbedUrl = Astro.props.areaMapEmbedUrl;
 
 const fullURL = `https://execu-print.com${Astro.url.pathname}`;
 const metaDescription = (tags || description)
@@ -126,7 +138,11 @@ const metaTitle = `${title ? `${title} - `: ''}Printing and Graphics | Full serv
 		<div class="outlet">
 			<slot />
 		</div>
-		<Footer></Footer>
+		{footerVariant === 'area' && areaSlug ? (
+			<FooterArea slug={areaSlug} areaName={areaName} mapEmbedUrl={areaMapEmbedUrl} />
+		) : (
+			<Footer />
+		)}
 	</body>
 </html>
 <style is:global>

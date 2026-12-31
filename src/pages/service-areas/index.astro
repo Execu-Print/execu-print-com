@@ -1,0 +1,84 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import {
+	BAND_INDEX_SECTION_TITLE,
+	BUILD_BANDS,
+	type ServiceAreaBandKey,
+	getAreasForBuild,
+} from '../../lib/service-area';
+
+const areas = getAreasForBuild();
+const byBand = BUILD_BANDS.reduce(
+	(acc, bandKey) => {
+		acc[bandKey] = areas.filter((a) => a.bandKey === bandKey);
+		return acc;
+	},
+	{} as Record<ServiceAreaBandKey, typeof areas>
+);
+
+const title = 'Service areas';
+const description =
+	'Browse ExecuPrint service area landing pages: full-service printing and signs from Hartland, WI, for customers across Lake Country and Wisconsin communities.';
+const frontmatter = { title, description };
+---
+
+<Layout frontmatter={frontmatter}>
+	<div class="service-areas-index">
+		<h1>Service area pages</h1>
+		<p class="service-areas-lead">
+			ExecuPrint is based in <strong>Hartland, Wisconsin</strong>. The pages below highlight communities where we
+			welcome customers for printing, signs, apparel, and vehicle graphics.
+		</p>
+
+		{
+			BUILD_BANDS.map((bandKey) => {
+				const list = byBand[bandKey];
+				if (!list?.length) return null;
+				return (
+					<section class="service-areas-section" aria-labelledby={`band-${bandKey}`}>
+						<h2 id={`band-${bandKey}`}>{BAND_INDEX_SECTION_TITLE[bandKey]}</h2>
+						<ul class="service-areas-list">
+							{list.map((a) => (
+								<li>
+									<a href={`/service-area/${a.slug}/`}>{a.name}</a>
+								</li>
+							))}
+						</ul>
+					</section>
+				);
+			})
+		}
+	</div>
+</Layout>
+
+<style>
+	.service-areas-index {
+		max-width: 40rem;
+		margin: 0 auto;
+		padding: 0 8px;
+	}
+	.service-areas-index h1 {
+		color: #39b9f9;
+		font-size: 2rem;
+		margin-bottom: 0.75rem;
+	}
+	.service-areas-lead {
+		line-height: 1.45;
+		margin-bottom: 1.5rem;
+	}
+	.service-areas-section h2 {
+		font-size: 1.25rem;
+		margin: 1.25rem 0 0.5rem;
+	}
+	.service-areas-list {
+		list-style: disc;
+		padding-left: 1.25rem;
+		margin: 0;
+	}
+	.service-areas-list li {
+		margin: 0.35rem 0;
+	}
+	.service-areas-list a {
+		color: inherit;
+	}
+</style>

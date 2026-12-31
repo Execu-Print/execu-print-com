@@ -1,0 +1,59 @@
+---
+import '../styles/components/Footer.scss';
+import FooterSocial from './FooterSocial.astro';
+
+/** ExecuPrint Hartland — default when a service area has no custom `map`. */
+const DEFAULT_MAP_EMBED_URL =
+	'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2913.48092149396!2d-88.35903912385255!3d43.094407171134144!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8805b22d1e2852b1%3A0x6a9d6bdbd36a9969!2sExecu%20Print!5e0!3m2!1sen!2sus!4v1717353228918!5m2!1sen!2sus';
+
+interface Props {
+	/** Per-area map when provided on the service-area record; otherwise default shop embed. */
+	mapEmbedUrl?: string;
+}
+
+const mapSrc = Astro.props.mapEmbedUrl?.trim() || DEFAULT_MAP_EMBED_URL;
+---
+
+<div class="banner-border"></div>
+<div class="footer">
+	<FooterSocial />
+	<div class="footer-row footer-util">
+		<slot name="promo" />
+		<div>
+			<u>Hours</u>
+			<table>
+				<tr>
+					<td>Monday</td>
+					<td>7:30 - 5:00</td>
+				</tr>
+				<tr>
+					<td>Tuesday</td>
+					<td>7:30 - 5:00</td>
+				</tr>
+				<tr>
+					<td>Wednesday &nbsp;</td>
+					<td>7:30 - 5:00</td>
+				</tr>
+				<tr>
+					<td>Thursday</td>
+					<td>7:30 - 5:00</td>
+				</tr>
+				<tr>
+					<td>Friday</td>
+					<td>7:30 - 5:00</td>
+				</tr>
+			</table>
+		</div>
+		<div class="map-embed">
+			<iframe
+				src={mapSrc}
+				width="300"
+				height="225"
+				style="border:0;"
+				allowfullscreen=""
+				loading="lazy"
+				referrerpolicy="no-referrer-when-downgrade"></iframe>
+		</div>
+	</div>
+	<div class="footer-row footer-copyright">© 2024: Execu Print, All Rights Reserved</div>
+</div>

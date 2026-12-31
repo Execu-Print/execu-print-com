@@ -1,0 +1,20 @@
+---
+import AreaServicePage from '../../../layouts/AreaServicePage.astro';
+import DesignBody from '../../../page-content/bodies/design.body.mdx';
+import { getServiceAreaStaticPaths } from '../../../lib/service-area';
+
+export const getStaticPaths = getServiceAreaStaticPaths;
+
+const { area } = Astro.props;
+
+const baseFrontmatter = {
+	title: 'Design',
+	author: 'Aris Husanu',
+	description:
+		'Execu Print has graphic designers with experience in Logos design, Signage, Printed and Web-based Advertisements, Vehicle Graphics, Vectors, Vectorizing and more!',
+};
+---
+
+<AreaServicePage area={area} baseFrontmatter={baseFrontmatter}>
+	<DesignBody />
+</AreaServicePage>

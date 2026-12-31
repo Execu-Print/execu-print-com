@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import facebook from '../img/footer/Facebook_Logo_Primary.png';
+---
+
+<div class="footer-row footer-service-area-link">
+	<a href="/service-areas">Service Areas</a>
+</div>
+
+<div class="footer-row footer-social">
+	<a href="tel:262-367-0390">
+		<span class="material-symbols-outlined footer-social-mat-icon"> call </span>
+	</a>
+	<a href="http://www.facebook.com/ExecuPrintGS">
+		<Image src={facebook} alt="Facebook" height={45} />
+	</a>
+	<a href="mailto:customerservice@execu-print.com">
+		<span class="material-symbols-outlined footer-social-mat-icon"> mail </span>
+	</a>
+</div>

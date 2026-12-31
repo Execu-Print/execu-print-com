@@ -1,0 +1,21 @@
+---
+import AreaServicePage from '../../../layouts/AreaServicePage.astro';
+import PrintingBody from '../../../page-content/bodies/printing.body.mdx';
+import { getServiceAreaStaticPaths } from '../../../lib/service-area';
+
+export const getStaticPaths = getServiceAreaStaticPaths;
+
+const { area } = Astro.props;
+
+const baseFrontmatter = {
+	title: 'Printing',
+	author: 'Aris Husanu',
+	description:
+		'Simple Buissness cards, Full Color tri-fold booklets and everything in between, if its paper ExecuPrint can do it!',
+	tags: 'Printing business cards invitations brochures tickets blueprints flyers business forms 2-part envelopes copies tri-fold books booklets posters postcards, letterhead, note pads',
+};
+---
+
+<AreaServicePage area={area} baseFrontmatter={baseFrontmatter}>
+	<PrintingBody />
+</AreaServicePage>
