@@ -28,3 +28,50 @@
     max-width: 300px;
     max-height: 95px;
 }
+
+.banner-phone {
+    display: none;
+}
+
+@media (max-width: $screen-md) {
+    .banner-content {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        column-gap: 0.5rem;
+    }
+
+    .banner-img {
+        justify-self: center;
+        grid-column: 1;
+    }
+
+    .banner-phone {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        grid-column: 2;
+        align-self: center;
+        color: #fff;
+        text-decoration: none;
+        margin-right: 1rem;
+
+        &:focus {
+            outline: 2px solid $ep-yellow;
+            outline-offset: 4px;
+        }
+    }
+
+    .banner-nav {
+        grid-column: 1 / -1;
+    }
+
+    .banner-phone-icon {
+        font-size: 40px;
+        font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24;
+    }
+}
