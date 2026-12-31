@@ -1,4 +1,5 @@
 @use '../util.scss';
+@import '../vars';
 
 .footer {
     width: 100%;
@@ -23,4 +24,26 @@
 
 .footer-social-mat-icon {
     font-size: 56px;
+}
+
+@media (max-width: $screen-md) {
+    .footer-util {
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 1.5rem;
+        text-align: center;
+    }
+
+    .map-embed {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .map-embed iframe {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+        aspect-ratio: 300 / 225;
+    }
 }
