@@ -1,0 +1,27 @@
+---
+description: Run Node and npm via Nix develop shell
+alwaysApply: true
+---
+
+# Nix develop for Node / npm
+
+This project expects tooling inside a **Nix development shell**. Do not assume `node` or `npm` are on the host PATH.
+
+- Run Node and npm commands by prefixing with **`nix develop -c`**, then the command and its arguments as **separate tokens** (do not pass one quoted string as the executable — `nix develop -c "npm run build"` is wrong).
+
+Examples:
+
+```bash
+nix develop -c npm run build
+nix develop -c npm install
+nix develop -c npm run check
+nix develop -c npx astro build
+```
+
+For a shell pipeline or script, use an explicit shell:
+
+```bash
+nix develop -c bash -lc 'npm run build && npm run check'
+```
+
+Use the same pattern for any `node`, `npm`, `npx`, or package-script invocation unless the user explicitly runs outside the dev shell.
